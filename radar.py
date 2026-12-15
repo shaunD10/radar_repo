@@ -387,12 +387,21 @@ def main():
         key = os.environ.get('SERPER_API_KEY')
         if not key:
             sys.exit('SERPER_API_KEY is not set. Use --demo to test the renderer.')
-        raw = []
+        raw, last_error, failed = [], None, 0
         for q in QUERIES:
             try:
                 raw += fetch(q, key)
             except Exception as exc:
+                failed += 1
+                last_error = exc
                 print('query failed:', q, exc, file=sys.stderr)
+        if not raw:
+            sys.exit(
+                'All %d queries failed. The search API rejected every request.\n'
+                'Last error: %s\n\n'
+                'Most likely the SERPER_API_KEY secret is wrong, expired, or out of credits.\n'
+                'Check it at serper.dev, then update Settings > Secrets and variables > Actions.'
+                % (failed, last_error))
 
     seen = {}
     if os.path.exists(SEEN):
