@@ -3,14 +3,13 @@ on:
   schedule:
     - cron: "30 1 * * *"
   workflow_dispatch:
-
-concurrency:
-  group: radar
-  cancel-in-progress: false
-
 permissions:
-  contents: write
-
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,10 +21,16 @@ jobs:
       - run: python radar.py
         env:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
-      - run: |
-          git config user.name radar-bot
-          git config user.email actions@users.noreply.github.com
-          git add -A docs seen.json
-          git commit -m "radar update" || echo "nothing to commit"
-          git pull --rebase --autostash origin main
-          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
