@@ -6,8 +6,12 @@ Two pages, one repo, one URL.
 |---|---|---|
 | **Research hub** | `docs/index.html` | The big reference: 104 professors, funded routes, Artemis track, DRS plan, cold-mail templates, resources. Hand-edited, changes rarely. |
 | **Opportunity radar** | `docs/radar.html` | Rebuilt every morning at 07:00 IST by a GitHub Action. Scored, filterable, always current. |
+| **Programme tracker** | `docs/programmes.html` | Institute-run summer research programmes (UTRIP, Aalto AScI, KAUST VSRP, SIPGA…) with live deadline countdowns and a funding filter. Hand-edited. |
 
-They link to each other through the nav.
+Three pages, one nav bar, one URL. They link to each other through the top nav.
+
+**The radar page ships empty on purpose.** It shows a "no results yet" state until the scheduled
+job runs successfully — placeholder listings with invented links are worse than a blank page.
 
 Live at: `https://<username>.github.io/<repo>/`
 
@@ -36,6 +40,13 @@ On the page you can filter by score, source, domain, and a free-text box, all at
 4. **Settings → Pages** → Source: *Deploy from a branch* → Branch **main**, folder **/docs**.
 5. **Actions** tab → *Daily opportunity radar* → **Run workflow** to test now.
 
+## Watching specific accounts
+
+`WATCHLIST` near the top of `radar.py` holds LinkedIn account names that post opportunity
+round-ups — Scholarships Corner, Fellowship Guide, Glorno Scholarships at present. Each name
+generates two extra queries and every hit is tagged **Watchlist**, which has its own filter
+button on the page. Add a name, it runs tomorrow.
+
 ## Changing what it looks for
 
 Everything is a list near the top of `radar.py`:
@@ -53,6 +64,13 @@ Test without spending credits:
 ```
 python3 radar.py --demo
 ```
+
+## Adding a programme
+
+Open `docs/programmes.html` and copy one `<article class="card prog">` block. Change the text,
+the `data-region`, `data-cost` and `data-dl` attributes, and the deadline in
+`<div class="dl" data-iso="2027-01-31">`. The countdown and the open/closed chip are computed in
+the browser from `data-iso`, so nothing else needs updating.
 
 ## Adding another page
 

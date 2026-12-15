@@ -21,6 +21,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HERE, "docs")
 SEEN = os.path.join(HERE, "seen.json")
 
+# ---------------------------------------------------------------- watchlist
+# LinkedIn accounts that post opportunity round-ups. Add the account NAME as it
+# appears on LinkedIn - the slug is not needed, because we search by name.
+WATCHLIST = [
+    "Scholarships Corner",
+    "Fellowship Guide",
+    "Glorno Scholarships",
+]
+
+def watch_queries():
+    out = []
+    for name in WATCHLIST:
+        out.append('site:linkedin.com/posts "%s" internship fellowship 2027' % name)
+        out.append('"%s" scholarship fellowship internship application 2027' % name)
+    return out
+
+
 # ---------------------------------------------------------------- queries
 QUERIES = [
     # aerodynamics, CFD, fluids
@@ -50,7 +67,7 @@ QUERIES = [
     # manufacturing
     'site:linkedin.com/posts "additive manufacturing" internship 2027',
     'manufacturing engineering internship 2027 apply',
-]
+] + watch_queries()
 
 # ---------------------------------------------------------------- domains
 # tag -> words that earn the tag. First match wins for the primary domain,
@@ -109,6 +126,8 @@ CLUBS = ['club', 'society', 'aiaa', 'ieee', 'asme', 'imche', 'racs', 'spacegener
 
 def source_of(link, title):
     hay = (link + ' ' + title).lower()
+    if any(w.lower() in hay for w in WATCHLIST):
+        return 'Watchlist'
     if any(k in hay for k in CLUBS):
         return 'Club / society'
     if any(k in hay for k in INSTITUTES):
@@ -238,7 +257,7 @@ def render(items, generated):
 
     doms = sorted(DOMAINS)
     dom_btns = ''.join('<button data-dom="%s">%s</button>' % (html.escape(d), html.escape(d)) for d in doms)
-    srcs = ['Company', 'Institute / lab', 'Club / society', 'LinkedIn post', 'Aggregator']
+    srcs = ['Watchlist', 'Company', 'Institute / lab', 'Club / society', 'LinkedIn post', 'Aggregator']
     src_btns = ''.join('<button data-src="%s">%s</button>' % (html.escape(s), html.escape(s)) for s in srcs)
 
     return f'''<!DOCTYPE html>
