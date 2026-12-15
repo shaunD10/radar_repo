@@ -192,13 +192,22 @@ def score(item):
     return max(0, min(100, s)), reasons
 
 
-def fetch(query, key):
+def _call(body, key):
     req = urllib.request.Request(
         'https://google.serper.dev/search',
-        data=json.dumps({'q': query, 'num': 20, 'tbs': 'qdr:m'}).encode(),
+        data=json.dumps(body).encode(),
         headers={'X-API-KEY': key, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode()).get('organic', [])
+
+
+def fetch(query, key):
+    """Serper rejects some advanced queries when a date filter is attached.
+    Try with the filter, then once without it, before giving up."""
+    try:
+        return _call({'q': query, 'num': 10, 'tbs': 'qdr:m'}, key)
+    except Exception:
+        return _call({'q': query, 'num': 10}, key)
 
 
 def demo_items():
