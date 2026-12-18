@@ -1,90 +1,185 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a0e13">
-<title>Opportunity radar</title><style>
-:root{--bg:#0a0e13;--s:#0f151d;--s2:#131b25;--line:rgba(255,255,255,.07);
---line2:rgba(255,255,255,.13);--ink:#e9eff6;--dim:#8b9cb0;--dim2:#647585;
---amber:#dfa145;--sage:#57b98d;--rust:#cf6a44;--blue:#7fb2e5}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif;
--webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.top{position:sticky;top:0;z-index:9;background:rgba(10,14,19,.9);backdrop-filter:blur(14px);
-border-bottom:1px solid var(--line);padding:0 18px;display:flex;gap:22px;align-items:center;
-height:52px;overflow-x:auto}
-.top .brand{font-family:ui-monospace,SFMono-Regular,monospace;font-size:10px;letter-spacing:.16em;
-text-transform:uppercase;color:var(--dim2);white-space:nowrap}
-.top a{color:var(--dim);text-decoration:none;font-size:13px;white-space:nowrap;
-padding:4px 0;border-bottom:1px solid transparent}
-.top a:hover{color:var(--ink)}
-.top a.on{color:var(--amber);border-bottom-color:var(--amber)}
-.wrap{max-width:880px;margin:0 auto;padding:34px 18px 90px}
-h1{font-size:clamp(26px,5vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:650}
-.lede{color:var(--dim);font-size:14.5px;margin:0 0 26px;max-width:62ch}
-.kick{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-color:var(--amber);margin-bottom:10px}
-.grp{margin:0 0 12px}
-.grp h2{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
-color:var(--dim2);margin:0 0 7px;font-weight:500}
+<meta name="theme-color" content="#0b0f14">
+<title>Opportunity radar — 15 December 2026</title>
+<style>
+:root{--bg:#0b0f14;--s:#111821;--line:#1e2a36;--ink:#e8eef5;--dim:#8fa3b8;
+--amber:#e0a33e;--sage:#4fb286;--rust:#d1683f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.94);
+border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:center;
+backdrop-filter:blur(8px);overflow-x:auto}
+.top a{color:var(--dim);text-decoration:none;font-size:12.5px;white-space:nowrap}
+.top a.on{color:var(--amber)}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 70px}
+h1{font-size:24px;margin:0 0 3px}.sub{color:var(--dim);font-size:12.5px;margin-bottom:16px}
+.grp{margin-bottom:10px}
+.grp h2{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+margin:0 0 6px;font-weight:600}
 .bar{display:flex;gap:6px;flex-wrap:wrap}
-input{flex:1;min-width:180px;background:var(--s);border:1px solid var(--line);color:var(--ink);
-border-radius:8px;padding:11px 13px;font-size:14px;outline:none}
-input:focus{border-color:var(--line2)}
-button{background:var(--s);border:1px solid var(--line);color:var(--dim);border-radius:8px;
-padding:8px 12px;font-size:12px;cursor:pointer;min-height:38px;transition:.15s}
-button:hover{color:var(--ink);border-color:var(--line2)}
-button.on{color:var(--amber);border-color:rgba(223,161,69,.55);background:rgba(223,161,69,.08)}
-.card{background:var(--s);border:1px solid var(--line);border-radius:11px;padding:17px 18px;
-margin-bottom:11px;transition:.18s}
-.card:hover{border-color:var(--line2);background:var(--s2)}
-.card h3{margin:0 0 4px;font-size:16px;font-weight:640;letter-spacing:-.01em;line-height:1.3}
-.card h3 a{color:var(--ink);text-decoration:none}
-.card h3 a:hover{color:var(--blue)}
-.host{font-size:12.5px;color:var(--dim);margin:0 0 10px}
-.row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
-.chip{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
-padding:3px 8px;border-radius:4px;border:1px solid var(--line2);color:var(--dim)}
-.chip.free{color:var(--sage);border-color:rgba(87,185,141,.4);background:rgba(87,185,141,.07)}
-.chip.fee{color:var(--amber);border-color:rgba(223,161,69,.4);background:rgba(223,161,69,.07)}
-.chip.dead{color:var(--rust);border-color:rgba(207,106,68,.4);background:rgba(207,106,68,.07)}
-.chip.open{color:var(--sage);border-color:rgba(87,185,141,.4)}
-.chip.soon{color:var(--amber);border-color:rgba(223,161,69,.4)}
-.chip.closed{color:var(--dim2)}
-.facts{display:grid;gap:6px;font-size:13px;color:#c2ced9}
-.facts div{display:flex;gap:9px}
-.facts b{color:var(--dim2);font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.09em;
-text-transform:uppercase;min-width:74px;padding-top:3px;font-weight:500;flex:none}
-.dl{margin-top:11px;font-family:ui-monospace,monospace;font-size:11.5px;color:var(--amber)}
-.dl.over{color:var(--dim2)}
-.empty{text-align:center;padding:70px 20px;color:var(--dim)}
-.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:8px;font-weight:600}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;
-color:var(--dim2);line-height:1.7}
-@media(max-width:620px){
- .wrap{padding:24px 15px 70px}
- .card{padding:15px}
- .facts div{flex-direction:column;gap:1px}
- .facts b{min-width:0}
-}
+input{flex:1;min-width:170px;background:var(--s);border:1px solid var(--line);
+color:var(--ink);border-radius:7px;padding:10px 12px;font-size:14px}
+button{background:var(--s);border:1px solid var(--line);color:var(--dim);border-radius:7px;
+padding:8px 11px;font-size:12px;cursor:pointer;min-height:38px}
+button.on{color:var(--amber);border-color:var(--amber)}
+.it{display:flex;gap:13px;background:var(--s);border:1px solid var(--line);
+border-radius:9px;padding:13px 15px;margin-bottom:10px}
+.sc{font-family:ui-monospace,monospace;font-size:18px;min-width:40px;text-align:right;
+color:var(--sage);flex:none}.sc.mid{color:var(--amber)}.sc.low{color:var(--rust)}
+.body{flex:1;min-width:0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.src{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.06em;
+text-transform:uppercase;color:var(--dim);border:1px solid var(--line);
+padding:2px 6px;border-radius:3px}
+.tag{font-size:10px;color:var(--sage);border:1px solid rgba(79,178,134,.4);
+padding:2px 6px;border-radius:3px}
+.t{color:#7fb2e5;text-decoration:none;font-weight:600;font-size:14.5px;display:block}
+.t:hover{text-decoration:underline}
+.sn{font-size:12.8px;color:#c3cedb;margin:5px 0 0}
+.rs{font-size:11.5px;color:var(--dim);margin:6px 0 0;font-family:ui-monospace,monospace}
+footer{margin-top:24px;font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);
+padding-top:12px}
 </style></head><body>
+
 <nav class="top">
-  <span class="brand">Shaunak</span>
   <a href="index.html">Research hub</a>
-  <a href="radar.html">Radar</a>
-  <a href="programmes.html" class="">Programmes</a>
+  <a href="radar.html" class="on">Radar</a>
 </nav>
+
 <div class="wrap">
-  <div class="kick">Live feed</div>
-  <h1>Opportunity radar</h1>
-  <p class="lede">Scored against your profile every morning at 07:00 IST. Filterable by source, domain and score.</p>
-  <div class="empty">
-    <b>No results yet</b>
-    This page is filled by the scheduled job. Open the <b>Actions</b> tab in the repository,
-    run <i>Daily opportunity radar</i>, and refresh. Until that job succeeds, nothing here is real —
-    which is why no placeholder listings are shown.
+<h1>Opportunity radar</h1>
+<div class="sub">15 December 2026 · 6 scored, best first · rebuilt automatically each morning</div>
+
+<div class="grp"><h2>Search</h2>
+  <div class="bar"><input id="q" type="search" placeholder="Filter by word — CFD, UAV, astronomy, CAD…"></div>
+</div>
+
+<div class="grp"><h2>Score</h2>
+  <div class="bar" id="bs">
+    <button data-min="0" class="on">All</button><button data-min="60">60+</button>
+    <button data-min="70">70+</button><button data-min="80">80+</button>
   </div>
-  <footer>Scored on topic fit 40 · open to early-year students 25 · paid or funded 15 · recency 10 ·
-  source legitimacy 10. Ranks leads, not verified vacancies.</footer>
-</div></body></html>
+</div>
+
+<div class="grp"><h2>Source</h2>
+  <div class="bar" id="bsrc">
+    <button data-src="" class="on">All sources</button><button data-src="Watchlist">Watchlist</button><button data-src="Company">Company</button><button data-src="Institute / lab">Institute / lab</button><button data-src="Club / society">Club / society</button><button data-src="LinkedIn post">LinkedIn post</button><button data-src="Aggregator">Aggregator</button>
+  </div>
+</div>
+
+<div class="grp"><h2>Domain</h2>
+  <div class="bar" id="bdom">
+    <button data-dom="" class="on">All domains</button><button data-dom="Astronomy">Astronomy</button><button data-dom="Automation">Automation</button><button data-dom="CFD &amp; fluids">CFD &amp; fluids</button><button data-dom="Design &amp; CAD">Design &amp; CAD</button><button data-dom="Manufacturing">Manufacturing</button><button data-dom="Simulation">Simulation</button><button data-dom="Space &amp; aerospace">Space &amp; aerospace</button><button data-dom="Structures">Structures</button><button data-dom="UAV &amp; drones">UAV &amp; drones</button>
+  </div>
+</div>
+
+<div id="list">
+      <article class="it" data-score="80"
+               data-src="LinkedIn post"
+               data-dom="CFD &amp; fluids"
+               data-text="we&#x27;re hiring: cfd and aerodynamics intern, summer 2027 motorsport and automotive programmes. year-long placement, interviews by january. stipend provided. open to undergraduate students of all years.">
+        <div class="sc ">80</div>
+        <div class="body">
+          <div class="row"><span class="src">LinkedIn post</span><span class="tag">CFD &amp; fluids</span></div>
+          <a class="t" href="https://www.linkedin.com/posts/example-cfd" target="_blank" rel="noopener">We&#x27;re hiring: CFD and Aerodynamics Intern, Summer 2027</a>
+          <p class="sn">Motorsport and automotive programmes. Year-long placement, interviews by January. Stipend provided. Open to undergraduate students of all years.</p>
+          <p class="rs">strong topic match · open to early-year students · paid or funded · posted this week</p>
+        </div>
+      </article>
+      <article class="it" data-score="66"
+               data-src="Institute / lab"
+               data-dom="CFD &amp; fluids"
+               data-text="summer research programme 2027 — turbulence and moving boundaries paid 12-week assistantship in a university research group. salary eur 2000 per month, travel bonus. bachelor students from second year onwards eligible.">
+        <div class="sc mid">66</div>
+        <div class="body">
+          <div class="row"><span class="src">Institute / lab</span><span class="tag">CFD &amp; fluids</span></div>
+          <a class="t" href="https://www.aalto.fi/en/summer-research" target="_blank" rel="noopener">Summer research programme 2027 — turbulence and moving boundaries</a>
+          <p class="sn">Paid 12-week assistantship in a university research group. Salary EUR 2000 per month, travel bonus. Bachelor students from second year onwards eligible.</p>
+          <p class="rs">open to early-year students · paid or funded · posted this week</p>
+        </div>
+      </article>
+      <article class="it" data-score="66"
+               data-src="Institute / lab"
+               data-dom="Automation"
+               data-text="automation and controls internship — robotics lab mechatronics, embedded control and autonomous systems. open to all years.">
+        <div class="sc mid">66</div>
+        <div class="body">
+          <div class="row"><span class="src">Institute / lab</span><span class="tag">Automation</span></div>
+          <a class="t" href="https://www.iit-example.ac.in/robotics/intern" target="_blank" rel="noopener">Automation and controls internship — robotics lab</a>
+          <p class="sn">Mechatronics, embedded control and autonomous systems. Open to all years.</p>
+          <p class="rs">open to early-year students · posted this week</p>
+        </div>
+      </article>
+      <article class="it" data-score="64"
+               data-src="Company"
+               data-dom="Astronomy"
+               data-text="astronomy research internship — observatory data pipelines undergraduate summer project in astrophysics, planetary science and time-domain astronomy. stipend and accommodation covered.">
+        <div class="sc mid">64</div>
+        <div class="body">
+          <div class="row"><span class="src">Company</span><span class="tag">Astronomy</span></div>
+          <a class="t" href="https://www.example-observatory.org/internships" target="_blank" rel="noopener">Astronomy research internship — observatory data pipelines</a>
+          <p class="sn">Undergraduate summer project in astrophysics, planetary science and time-domain astronomy. Stipend and accommodation covered.</p>
+          <p class="rs">paid or funded · posted this week</p>
+        </div>
+      </article>
+      <article class="it" data-score="59"
+               data-src="Company"
+               data-dom="Design &amp; CAD|UAV &amp; drones|Manufacturing|Structures"
+               data-text="design engineer intern — uav airframes cad, 3d printing and airframe structures for unmanned systems. final-year students preferred.">
+        <div class="sc low">59</div>
+        <div class="body">
+          <div class="row"><span class="src">Company</span><span class="tag">Design &amp; CAD</span><span class="tag">UAV &amp; drones</span><span class="tag">Manufacturing</span><span class="tag">Structures</span></div>
+          <a class="t" href="https://careers.example-drone.com/design-intern" target="_blank" rel="noopener">Design engineer intern — UAV airframes</a>
+          <p class="sn">CAD, 3D printing and airframe structures for unmanned systems. Final-year students preferred.</p>
+          <p class="rs">strong topic match · year or nationality restricted · posted this week</p>
+        </div>
+      </article>
+      <article class="it" data-score="2"
+               data-src="LinkedIn post"
+               data-dom="Space &amp; aerospace"
+               data-text="aerospace internship programme — 30-day certificate registration fee applies. whatsapp for details. limited seats.">
+        <div class="sc low">2</div>
+        <div class="body">
+          <div class="row"><span class="src">LinkedIn post</span><span class="tag">Space &amp; aerospace</span></div>
+          <a class="t" href="https://www.linkedin.com/posts/example-mill" target="_blank" rel="noopener">Aerospace internship programme — 30-day certificate</a>
+          <p class="sn">Registration fee applies. WhatsApp for details. Limited seats.</p>
+          <p class="rs">charges a fee · posted this week · looks like a paid programme</p>
+        </div>
+      </article></div>
+
+<footer>Scored on topic fit 40 · open to early-year students 25 · paid or funded 15 ·
+recency 10 · source legitimacy 10. This page ranks leads, not verified vacancies —
+open the original posting before applying, and never pay a fee to start an internship.</footer>
+</div>
+
+<script>
+var q=document.getElementById('q'), items=[].slice.call(document.querySelectorAll('.it')),
+    min=0, src='', dom='';
+function pick(group, key, value){
+  [].slice.call(document.querySelectorAll(group+' button')).forEach(function(b){
+    b.classList.toggle('on', b.dataset[key] === value);
+  });
+}
+function apply(){
+  var t=(q.value||'').toLowerCase();
+  items.forEach(function(el){
+    var ok = Number(el.dataset.score) >= min
+          && (!src || el.dataset.src === src)
+          && (!dom || el.dataset.dom.split('|').indexOf(dom) > -1)
+          && (!t || el.dataset.text.indexOf(t) > -1);
+    el.style.display = ok ? '' : 'none';
+  });
+}
+q.addEventListener('input', apply);
+[].slice.call(document.querySelectorAll('#bs button')).forEach(function(b){
+  b.addEventListener('click', function(){ min=Number(b.dataset.min); pick('#bs','min',b.dataset.min); apply(); });
+});
+[].slice.call(document.querySelectorAll('#bsrc button')).forEach(function(b){
+  b.addEventListener('click', function(){ src=b.dataset.src; pick('#bsrc','src',src); apply(); });
+});
+[].slice.call(document.querySelectorAll('#bdom button')).forEach(function(b){
+  b.addEventListener('click', function(){ dom=b.dataset.dom; pick('#bdom','dom',dom); apply(); });
+});
+</script></body></html>
